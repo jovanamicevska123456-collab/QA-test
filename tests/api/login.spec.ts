@@ -1,7 +1,16 @@
 import { test, expect } from '@playwright/test';
+import { RegisterPage } from '../pages/register-page';
+import { createCustomer } from '../data/customer';
 
-test('returns the customer when the login details are correct', async ({ request }) => {
-  const response = await request.get('services/bank/login/john/demo', {
+test('returns the customer when the login details are correct', async ({ page, request }) => {
+  const registerPage = new RegisterPage(page);
+  const newCustomer = createCustomer();
+
+  await registerPage.goto();
+  await registerPage.register(newCustomer);
+  await expect(page.getByRole('link', { name: 'Log Out' })).toBeVisible();
+
+  const response = await request.get(`services/bank/login/${newCustomer.username}/${newCustomer.password}`, {
     headers: { Accept: 'application/json' },
   });
 
@@ -13,7 +22,6 @@ test('returns the customer when the login details are correct', async ({ request
     contentType: 'application/json',
   });
 
-  expect(customer.id).toBe(12212);
-  expect(customer.firstName).toBe('John');
-  expect(customer.lastName).toBe('Smith');
+  expect(customer.firstName).toBe(newCustomer.firstName);
+  expect(customer.lastName).toBe(newCustomer.lastName);
 });

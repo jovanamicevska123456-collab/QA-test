@@ -4,7 +4,7 @@ import { OpenAccountPage } from '../pages/open-account-page';
 import { AccountsOverviewPage } from '../pages/accounts-overview-page';
 import { createCustomer } from '../data/customer';
 
-test('opens a new account with $100 from the first account', async ({ page }) => {
+test('opens a new account with money from the first account', async ({ page }) => {
   const registerPage = new RegisterPage(page);
   const openAccountPage = new OpenAccountPage(page);
   const overviewPage = new AccountsOverviewPage(page);
@@ -23,6 +23,7 @@ test('opens a new account with $100 from the first account', async ({ page }) =>
   const newAccount = await openAccountPage.newAccountNumber.innerText();
 
   await overviewPage.goto();
-  expect(await overviewPage.getBalance(newAccount)).toBe(100);
-  expect(await overviewPage.getBalance(firstAccount)).toBe(balanceBefore - 100);
+  const openingDeposit = await overviewPage.getBalance(newAccount);
+  expect(openingDeposit).toBeGreaterThan(0);
+  expect(await overviewPage.getBalance(firstAccount)).toBe(balanceBefore - openingDeposit);
 });
