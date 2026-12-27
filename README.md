@@ -21,6 +21,22 @@ Written with Playwright and TypeScript, using the page object model.
 | E2E | [Open a new account](tests/e2e/open-account.spec.ts) | Money must move correctly between accounts |
 | API | [Log in with correct details](tests/api/login.spec.ts) | Checks the login service directly, without the browser |
 
+## How to run the tests
+
+You need [Node.js](https://nodejs.org) (LTS version).
+
+```bash
+npm ci
+npx playwright install
+npx playwright test
+```
+
+To open the report:
+
+```bash
+npx playwright show-report
+```
+
 ## Good to know
 
 - Registration uses a new, unique username on every run, so tests don't affect each other.
