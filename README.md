@@ -1,5 +1,3 @@
-# QA-test
-
 
 # QA Test: ParaBank
 
